@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Love ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      color: #fff;
+    }
+    h1 {
+      margin-top: 50px;
+      font-size: 40px;
+      color: #fff;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+    .typing {
+      font-size: 20px;
+      margin: 20px auto;
+      width: 60%;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #fff;
+      animation: typing 5s steps(50) 1, blink 0.7s step-end infinite;
+    }
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 60%; }
+    }
+    @keyframes blink {
+      from, to { border-color: transparent; }
+      50% { border-color: #fff; }
+    }
+    .slideshow {
+      margin: 30px auto;
+      max-width: 300px;
+      position: relative;
+    }
+    .slideshow img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+      display: none;
+    }
+    .slideshow img.active {
+      display: block;
+    }
+    p {
+      font-size: 18px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💖 Surprise for You 💖</h1>
+
+  <div class="typing">Sayang, terima kasih sebab selalu ada dengan saya. Awak adalah segalanya untuk saya 😘</div>
+
+  <div class="slideshow">
+    <img src="gambar1.jpg" class="active" alt="Kenangan 1">
+    <img src="gambar2.jpg" alt="Kenangan 2">
+    <img src="gambar3.jpg" alt="Kenangan 3">
+  </div>
+
+  <p>From me, with love ❤️</p>
+
+  <script>
+    let index = 0;
+    const slides = document.querySelectorAll(".slideshow img");
+
+    function showSlide() {
+      slides.forEach((img, i) => {
+        img.classList.remove("active");
+        if (i === index) img.classList.add("active");
+      });
+      index = (index + 1) % slides.length;
+    }
+
+    setInterval(showSlide, 3000); // tukar gambar setiap 3 saat
+  </script>
+
+</body>
+</html>
